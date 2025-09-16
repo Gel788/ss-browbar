@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS Browbar - Студия красоты</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="Лого /2025-09-16 15.39.59.jpg" alt="SS Browbar" class="logo-img">
+                <h2>SS Browbar</h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Главная</a>
+                <a href="#services" class="nav-link">Услуги</a>
+                <a href="#about" class="nav-link">О нас</a>
+                <a href="#gallery" class="nav-link">Галерея</a>
+                <a href="#contact" class="nav-link">Контакты</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Студия красоты <span class="highlight">SS Browbar</span></h1>
+            <p class="hero-subtitle">Перманентный макияж • Удаление татуажа • Брови • Ресницы</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">Наши услуги</a>
+                <a href="#contact" class="btn btn-secondary">Записаться</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-logo-container">
+                <img src="Лого /2025-09-16 15.39.59.jpg" alt="SS Browbar" class="hero-logo">
+                <div class="hero-logo-glow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Наши услуги</h2>
+                <p class="section-subtitle">Профессиональный уход за вашей красотой</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Перманентный макияж</h3>
+                    <div class="service-details">
+                        <div class="service-item">
+                            <span class="service-name">Перманентный макияж бровей</span>
+                            <span class="service-price">8 000 ₽</span>
+                        </div>
+                        <div class="service-item">
+                            <span class="service-name">Перманентный макияж губ</span>
+                            <span class="service-price">8 000 ₽</span>
+                        </div>
+                        <div class="service-item">
+                            <span class="service-name">Перманентный макияж глаз</span>
+                            <span class="service-price">8 000 ₽</span>
+                        </div>
+                        <div class="service-item">
+                            <span class="service-name">Перекрытие старого татуажа</span>
+                            <span class="service-price">10 000 ₽</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-eraser"></i>
+                    </div>
+                    <h3>Удаление татуажа</h3>
+                    <div class="service-details">
+                        <div class="service-item">
+                            <span class="service-name">Удаление татуажа ремувером</span>
+                            <span class="service-price">2 500 ₽</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Брови</h3>
+                    <div class="service-details">
+                        <div class="service-item">
+                            <span class="service-name">Архитектура бровей</span>
+                            <span class="service-price">1 500 ₽</span>
+                        </div>
+                        <div class="service-item">
+                            <span class="service-name">Ламинирование бровей</span>
+                            <span class="service-price">2 500 ₽</span>
+                        </div>
+                        <div class="service-item">
+                            <span class="service-name">Коррекция бровей</span>
+                            <span class="service-price">500 ₽</span>
+                        </div>
+                        <div class="service-item">
+                            <span class="service-name">Моделирование бровей</span>
+                            <span class="service-price">700 ₽</span>
+                        </div>
+                        <div class="service-item">
+                            <span class="service-name">Окрашивание бровей</span>
+                            <span class="service-price">700 ₽</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-eye-lash"></i>
+                    </div>
+                    <h3>Ресницы</h3>
+                    <div class="service-details">
+                        <div class="service-item">
+                            <span class="service-name">Ламинирование ресниц</span>
+                            <span class="service-price">2 500 ₽</span>
+                        </div>
+                        <div class="service-item">
+                            <span class="service-name">Наращивание ресниц 1D</span>
+                            <span class="service-price">2 500 ₽</span>
+                        </div>
+                        <div class="service-item">
+                            <span class="service-name">Наращивание ресниц 2D</span>
+                            <span class="service-price">3 000 ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>О нашей студии</h2>
+                    <p>SS Browbar — это место, где красота встречается с профессионализмом. Мы специализируемся на перманентном макияже, удалении татуажа и уходе за бровями и ресницами.</p>
+                    <p>Наши мастера имеют многолетний опыт и используют только качественные материалы и современные технологии.</p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Сертифицированные мастера</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Качественные материалы</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Современное оборудование</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="video-container">
+                        <video class="about-video" controls poster="Лого /2025-09-16 15.39.59.jpg">
+                            <source src="О студии /IMG_3623.MOV" type="video/mp4">
+                            <source src="О студии /IMG_3623.MOV" type="video/quicktime">
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                        <div class="video-overlay">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Наши работы</h2>
+                <p class="section-subtitle">Результаты, которые говорят сами за себя</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openModal('Галерея/XXXLенуненунцгуц.webp')">
+                    <img src="Галерея/XXXLенуненунцгуц.webp" alt="Работа студии SS Browbar" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('Галерея/XXXLуукукцкцк.webp')">
+                    <img src="Галерея/XXXLуукукцкцк.webp" alt="Работа студии SS Browbar" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('Галерея/XXXLууууцуа.webp')">
+                    <img src="Галерея/XXXLууууцуа.webp" alt="Работа студии SS Browbar" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('Галерея/XXXLуу.webp')">
+                    <img src="Галерея/XXXLуу.webp" alt="Работа студии SS Browbar" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('Галерея/XXXL.webp')">
+                    <img src="Галерея/XXXL.webp" alt="Работа студии SS Browbar" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Свяжитесь с нами</h2>
+                    <p>Запишитесь на консультацию или процедуру</p>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div class="contact-details">
+                            <span class="contact-label">Телефон</span>
+                            <a href="tel:+79672524276" class="contact-value">+7 (967) 252-42-76</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="contact-details">
+                            <span class="contact-label">Адрес</span>
+                            <span class="contact-value">Москва, улица Авиаконструктора Миля, 8 к1</span>
+                            <span class="contact-sub">Юго-Восточный округ, Выхино-Жулебино</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div class="contact-details">
+                            <span class="contact-label">Режим работы</span>
+                            <span class="contact-value">Пн-Вс: 10:00 — 21:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-actions">
+                        <a href="tel:+79672524276" class="btn btn-primary btn-call">
+                            <i class="fas fa-phone"></i>
+                            Позвонить сейчас
+                        </a>
+                        <a href="https://wa.me/79672524276" class="btn btn-secondary btn-whatsapp" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <div class="form-header">
+                        <h3>Записаться на процедуру</h3>
+                        <p>Выберите удобное время и услугу</p>
+                    </div>
+                    <form id="bookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="clientName">Ваше имя *</label>
+                                <input type="text" id="clientName" placeholder="Введите ваше имя" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="clientPhone">Телефон *</label>
+                                <input type="tel" id="clientPhone" placeholder="+7 (___) ___-__-__" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="serviceCategory">Категория услуги *</label>
+                                <select id="serviceCategory" required onchange="updateServices()">
+                                    <option value="">Выберите категорию</option>
+                                    <option value="permanent">Перманентный макияж</option>
+                                    <option value="removal">Удаление татуажа</option>
+                                    <option value="brows">Брови</option>
+                                    <option value="lashes">Ресницы</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="serviceType">Услуга *</label>
+                                <select id="serviceType" required>
+                                    <option value="">Сначала выберите категорию</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appointmentDate">Дата записи *</label>
+                                <input type="date" id="appointmentDate" required min="">
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentTime">Время *</label>
+                                <select id="appointmentTime" required>
+                                    <option value="">Выберите время</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="19:00">19:00</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="clientComment">Комментарий</label>
+                            <textarea id="clientComment" placeholder="Дополнительная информация, пожелания..." rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-summary" id="formSummary" style="display: none;">
+                            <h4>Детали записи:</h4>
+                            <div class="summary-item">
+                                <span>Услуга:</span>
+                                <span id="summaryService">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Дата:</span>
+                                <span id="summaryDate">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Время:</span>
+                                <span id="summaryTime">-</span>
+                            </div>
+                            <div class="summary-item total">
+                                <span>Стоимость:</span>
+                                <span id="summaryPrice">-</span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-calendar-check"></i>
+                            Записаться на процедуру
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="footer-logo-container">
+                        <img src="Лого /2025-09-16 15.39.59.jpg" alt="SS Browbar" class="footer-logo-img">
+                        <h3>SS Browbar</h3>
+                    </div>
+                    <p>Студия красоты</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">Главная</a>
+                    <a href="#services">Услуги</a>
+                    <a href="#about">О нас</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+                <div class="footer-contact">
+                    <div class="footer-phone">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+79672524276">+7 (967) 252-42-76</a>
+                    </div>
+                    <div class="footer-address">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>ул. Авиаконструктора Миля, 8 к1</span>
+                    </div>
+                    <div class="footer-social">
+                        <a href="https://wa.me/79672524276" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://t.me/ssbrowbar" target="_blank"><i class="fab fa-telegram"></i></a>
+                        <a href="https://instagram.com/ssbrowbar" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SS Browbar. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Gallery -->
+    <div id="galleryModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modalImage" src="" alt="Работа студии SS Browbar" class="modal-image">
+            <div class="modal-nav">
+                <button class="modal-prev" onclick="changeImage(-1)">&#10094;</button>
+                <button class="modal-next" onclick="changeImage(1)">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Получить ID чата для SS Browbar</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #ffffff 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            color: #c9a96e;
+            margin-bottom: 1rem;
+        }
+        .step {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            border-left: 4px solid #c9a96e;
+        }
+        .bot-link {
+            display: inline-block;
+            background: #c9a96e;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        .bot-link:hover {
+            background: #8b6f47;
+            transform: translateY(-2px);
+        }
+        .result {
+            background: #e8f5e8;
+            border: 2px solid #28a745;
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: #155724;
+        }
+        .copy-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .copy-btn:hover {
+            background: #1e7e34;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Получить ID чата для SS Browbar</h1>
+        
+        <div class="step">
+            <h3>Шаг 1: Добавь бота в группу</h3>
+            <p>Добавь бота @SSbrowbar_bot в свою группу и дай ему права администратора</p>
+            <a href="https://t.me/SSbrowbar_bot" class="bot-link" target="_blank">Перейти к боту</a>
+        </div>
+        
+        <div class="step">
+            <h3>Шаг 2: Получи ID группы через бота</h3>
+            <p><strong>Простой способ:</strong></p>
+            <button class="bot-link" onclick="getChatId()" style="margin: 10px 0;">
+                🔍 Найти ID группы через бота
+            </button>
+            <p><em>Нажми кнопку выше - бот сам найдет ID группы!</em></p>
+        </div>
+        
+        <div class="step">
+            <h3>Шаг 3: Введи ID и отправь тест</h3>
+            <p>@userinfobot пришлет ID группы (начинается с -100...)</p>
+            <input type="text" id="chatIdInput" placeholder="Введи ID группы (например: -1001234567890)" 
+                   value="4983835861" style="width: 100%; padding: 12px; border: 2px solid #c9a96e; border-radius: 8px; margin: 10px 0; font-size: 16px;">
+            <button class="bot-link" onclick="sendTestMessage()" style="margin: 10px 0;">
+                🚀 Отправить тестовое сообщение
+            </button>
+            <div class="result" id="result">
+                ID группы появится здесь после отправки
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard()">Копировать ID</button>
+        </div>
+        
+        <div class="step">
+            <h3>Шаг 4: Обнови код</h3>
+            <p>Замени в файле script.js строку:</p>
+            <div class="result">
+                const TELEGRAM_CHAT_ID = '-1001234567890';
+            </div>
+            <p>На свой реальный ID группы</p>
+        </div>
+        
+        <div class="step">
+            <h3>✅ Готово!</h3>
+            <p>Теперь все заявки с сайта будут приходить в твою группу!</p>
+        </div>
+    </div>
+
+    <script>
+        const BOT_TOKEN = '8440355652:AAEjWTpVxYX2DL4ywrwxY5MRaHuTVRgx2Uk';
+        
+        function copyToClipboard() {
+            const result = document.getElementById('result');
+            const text = result.textContent;
+            
+            if (text.includes('ID группы появится')) {
+                alert('Сначала получи ID группы от @userinfobot');
+                return;
+            }
+            
+            navigator.clipboard.writeText(text).then(() => {
+                alert('ID скопирован в буфер обмена!');
+            }).catch(() => {
+                alert('Не удалось скопировать. Скопируй вручную.');
+            });
+        }
+        
+        async function getChatId() {
+            try {
+                // Получаем список чатов бота
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getUpdates`);
+                const data = await response.json();
+                
+                if (data.ok && data.result.length > 0) {
+                    // Ищем групповые чаты
+                    const groupChats = data.result
+                        .filter(update => update.message && update.message.chat.type === 'group')
+                        .map(update => ({
+                            id: update.message.chat.id,
+                            title: update.message.chat.title || 'Группа без названия',
+                            type: update.message.chat.type
+                        }));
+                    
+                    if (groupChats.length > 0) {
+                        const chat = groupChats[0]; // Берем первую группу
+                        document.getElementById('chatIdInput').value = chat.id;
+                        document.getElementById('result').textContent = `Найдена группа: ${chat.title}\nID: ${chat.id}`;
+                        alert(`✅ Найдена группа: ${chat.title}\nID: ${chat.id}`);
+                    } else {
+                        alert('❌ Группы не найдены. Убедись, что бот добавлен в группу и имеет права администратора.');
+                    }
+                } else {
+                    alert('❌ Не удалось получить данные. Убедись, что бот добавлен в группу.');
+                }
+            } catch (error) {
+                alert(`❌ Ошибка: ${error.message}`);
+            }
+        }
+        
+        async function sendTestMessage() {
+            const chatId = document.getElementById('chatIdInput').value;
+            
+            if (!chatId) {
+                alert('Введи ID чата!');
+                return;
+            }
+            
+            const testMessage = `
+🎯 *Тестовое сообщение от SS Browbar*
+
+👤 *Клиент:* Тестовый клиент
+📞 *Телефон:* +7 (967) 252-42-76
+💅 *Услуга:* Перманентный макияж бровей
+📅 *Дата:* ${new Date().toLocaleDateString('ru-RU')}
+⏰ *Время:* 15:00
+💬 *Комментарий:* Это тестовое сообщение для проверки работы бота
+
+🕐 *Время заявки:* ${new Date().toLocaleString('ru-RU')}
+            `;
+            
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: testMessage,
+                        parse_mode: 'Markdown'
+                    })
+                });
+                
+                if (response.ok) {
+                    alert('✅ Сообщение отправлено! Проверь группу в Telegram!');
+                    document.getElementById('result').textContent = `ID группы: ${chatId}`;
+                } else {
+                    const error = await response.json();
+                    alert(`❌ Ошибка: ${error.description}`);
+                }
+            } catch (error) {
+                alert(`❌ Ошибка отправки: ${error.message}`);
+            }
+        }
+        
+        // Автоматически открыть бота при загрузке
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                if (confirm('Открыть бота @SSbrowbar_bot в Telegram?')) {
+                    window.open('https://t.me/SSbrowbar_bot', '_blank');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
